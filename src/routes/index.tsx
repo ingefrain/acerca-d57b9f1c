@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SitePage } from "@/components/site/SitePage";
+import { seo } from "@/components/site/primitives";
+import { HomeHero } from "@/components/sections/HomeHero";
+import { AnywhereSection, DashboardSection, EvidenceSection, HowItWorks, OfflineSection, ProblemSection, ReformaSection } from "@/components/sections/HomeSections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => seo("Checador Acerca", "Control de asistencia y registro electrónico de jornadas para equipos en varios centros de trabajo."),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SitePage>
+      <main id="contenido">
+        <HomeHero />
+        <ReformaSection />
+        <ProblemSection />
+        <HowItWorks />
+        <AnywhereSection />
+        <OfflineSection />
+        <DashboardSection />
+        <EvidenceSection />
+      </main>
+    </SitePage>
   );
 }
