@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CheckCircle2, CloudOff, Clock3, MapPin, QrCode, Nfc, RefreshCw, ServerCheck, Smartphone, Wifi, HardDrive } from "lucide-react";
+import { CheckCircle2, CloudOff, Clock3, MapPin, QrCode, Nfc, RefreshCw, ServerCog, Smartphone, Wifi, HardDrive } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DemoTag } from "./primitives";
 
@@ -20,7 +20,7 @@ export type PunchState = "registered" | "local" | "pending" | "syncing" | "confi
 export function PunchCard({ state = "registered", compact, className }: { state?: PunchState; compact?: boolean; className?: string }) {
   const meta: Record<PunchState, { label: string; tone: string; icon: ReactNode }> = {
     registered: { label: "Registro confirmado", tone: "bg-success-soft text-success", icon: <CheckCircle2 className="size-4" /> },
-    confirmed: { label: "Recibido por el servidor", tone: "bg-success-soft text-success", icon: <ServerCheck className="size-4" /> },
+    confirmed: { label: "Recibido por el servidor", tone: "bg-success-soft text-success", icon: <ServerCog className="size-4" /> },
     offline: { label: "Sin conexión", tone: "bg-muted text-muted-foreground", icon: <CloudOff className="size-4" /> },
     local: { label: "Comprobante local", tone: "bg-warning-soft text-warning", icon: <HardDrive className="size-4" /> },
     pending: { label: "Pendiente de sincronizar", tone: "bg-warning-soft text-warning", icon: <Clock3 className="size-4" /> },

@@ -17,7 +17,7 @@ export function SiteFooter() {
               <p className="font-mono text-xs uppercase tracking-widest text-navy-foreground/50">{g.label}</p>
               <ul className="mt-4 space-y-2 text-sm">
                 {[...(g.feature ? [g.feature] : []), ...g.items].map((it) => (
-                  <li key={it.to + it.label}><Link to={it.to} className="text-navy-foreground/80 hover:text-navy-foreground">{it.label}</Link></li>
+                  <li key={it.to + it.label}><Link to={it.to as "/"} className="text-navy-foreground/80 hover:text-navy-foreground">{it.label}</Link></li>
                 ))}
               </ul>
             </div>
@@ -26,7 +26,7 @@ export function SiteFooter() {
         <div className="mt-14 border-t border-navy-foreground/10 pt-8 text-xs leading-relaxed text-navy-foreground/55">
           <p>Propuesta de diseño navegable. Todas las pantallas de producto, cifras y registros mostrados son demostraciones con datos ficticios. Las funciones marcadas como “Próximamente” o “Prototipo” aún no están disponibles comercialmente.</p>
           <p className="mt-2">{reforma.disclaimer}</p>
-          <p className="mt-4">© 2026 ACERCA · <Link to="/nosotros" className="underline">Nosotros</Link> · <Link to="/contacto" className="underline">Contacto</Link></p>
+          <p className="mt-4">© 2026 ACERCA · <a href="/nosotros" className="underline">Nosotros</a> · <a href="/contacto" className="underline">Contacto</a></p>
         </div>
       </div>
     </footer>

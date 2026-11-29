@@ -32,7 +32,7 @@ export function CtaLink({ to, children, variant, size, className, hash }: BtnPro
   );
 }
 
-export function Eyebrow({ children, className, dark }: { children: ReactNode; className?: string; dark?: boolean }) {
+export function Eyebrow({ children, className, dark }: { children: ReactNode; className?: string; dark?: boolean | undefined }) {
   return (
     <p className={cn("inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em]", dark ? "text-navy-foreground/70" : "text-primary", className)}>
       <span aria-hidden className="h-px w-6 bg-current" />

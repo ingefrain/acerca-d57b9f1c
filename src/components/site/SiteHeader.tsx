@@ -48,7 +48,7 @@ export function SiteHeader() {
                 <div id={`menu-${g.key}`} hidden={open !== g.key} className="absolute left-1/2 top-full w-[34rem] -translate-x-1/2 pt-3">
                   <div className="grid grid-cols-[1fr_1.3fr] gap-2 rounded-2xl border bg-popover p-2 shadow-soft">
                     {g.feature ? (
-                      <Link to={g.feature.to} className="flex flex-col justify-end rounded-xl bg-navy p-5 text-navy-foreground bg-ambient">
+                      <Link to={g.feature.to as "/"} className="flex flex-col justify-end rounded-xl bg-navy p-5 text-navy-foreground bg-ambient">
                         <span className="font-display text-lg font-semibold">{g.feature.label}</span>
                         <span className="mt-1 text-sm text-navy-foreground/70">{g.feature.description}</span>
                       </Link>
@@ -58,7 +58,7 @@ export function SiteHeader() {
                     <ul className="flex flex-col">
                       {g.items.map((it) => (
                         <li key={it.to + it.label}>
-                          <Link to={it.to} className="block rounded-lg px-3 py-2.5 hover:bg-muted">
+                          <Link to={it.to as "/"} className="block rounded-lg px-3 py-2.5 hover:bg-muted">
                             <span className="block text-sm font-medium">{it.label}</span>
                             {it.description && <span className="block text-xs text-muted-foreground">{it.description}</span>}
                           </Link>
@@ -70,7 +70,7 @@ export function SiteHeader() {
               </li>
             ))}
             {directLinks.map((l) => (
-              <li key={l.to}><Link to={l.to} className="rounded-full px-3 py-2 text-sm font-medium text-foreground/80 hover:text-foreground" activeProps={{ className: "text-primary" }}>{l.label}</Link></li>
+              <li key={l.to}><Link to={l.to as "/"} className="rounded-full px-3 py-2 text-sm font-medium text-foreground/80 hover:text-foreground" activeProps={{ className: "text-primary" }}>{l.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -96,12 +96,12 @@ export function SiteHeader() {
               </summary>
               <ul className="pb-2">
                 {[...(g.feature ? [g.feature] : []), ...g.items].map((it) => (
-                  <li key={it.to + it.label}><Link to={it.to} className="block py-2 text-muted-foreground hover:text-foreground">{it.label}</Link></li>
+                  <li key={it.to + it.label}><Link to={it.to as "/"} className="block py-2 text-muted-foreground hover:text-foreground">{it.label}</Link></li>
                 ))}
               </ul>
             </details>
           ))}
-          <Link to="/planes" className="block border-b py-4 font-display text-lg font-semibold">Planes</Link>
+          <Link to={"/planes" as "/"} className="block border-b py-4 font-display text-lg font-semibold">Planes</Link>
           <a href={clientAccessUrl} className="block py-4 text-muted-foreground">Acceso a clientes</a>
           <CtaLink to="/contacto" className="mt-2 w-full">Solicitar demostración</CtaLink>
         </nav>
