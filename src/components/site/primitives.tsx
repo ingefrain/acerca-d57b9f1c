@@ -26,7 +26,7 @@ export const buttonStyles = cva(
 type BtnProps = VariantProps<typeof buttonStyles> & { to: AppPath; children: ReactNode; className?: string; hash?: string };
 export function CtaLink({ to, children, variant, size, className, hash }: BtnProps) {
   return (
-    <Link to={to as "/"} {...(hash ? { hash } : {})} className={cn(buttonStyles({ variant, size }), className)}>
+    <Link to={to} {...(hash ? { hash } : {})} className={cn(buttonStyles({ variant, size }), className)}>
       {children}
     </Link>
   );

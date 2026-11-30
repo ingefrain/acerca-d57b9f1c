@@ -10,33 +10,68 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChecadorRouteImport } from './routes/checador'
+import { Route as ReformaLaboralRouteImport } from './routes/reforma-laboral'
+import { Route as ChecadorConstructorasRouteImport } from './routes/checador_.constructoras'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChecadorRoute = ChecadorRouteImport.update({
+  id: '/checador',
+  path: '/checador',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReformaLaboralRoute = ReformaLaboralRouteImport.update({
+  id: '/reforma-laboral',
+  path: '/reforma-laboral',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChecadorConstructorasRoute = ChecadorConstructorasRouteImport.update({
+  id: '/checador_/constructoras',
+  path: '/checador/constructoras',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checador': typeof ChecadorRoute
+  '/reforma-laboral': typeof ReformaLaboralRoute
+  '/checador/constructoras': typeof ChecadorConstructorasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checador': typeof ChecadorRoute
+  '/reforma-laboral': typeof ReformaLaboralRoute
+  '/checador/constructoras': typeof ChecadorConstructorasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checador': typeof ChecadorRoute
+  '/reforma-laboral': typeof ReformaLaboralRoute
+  '/checador_/constructoras': typeof ChecadorConstructorasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/checador' | '/reforma-laboral' | '/checador/constructoras'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/checador' | '/reforma-laboral' | '/checador/constructoras'
+  id:
+    | '__root__'
+    | '/'
+    | '/checador'
+    | '/reforma-laboral'
+    | '/checador_/constructoras'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChecadorRoute: typeof ChecadorRoute
+  ReformaLaboralRoute: typeof ReformaLaboralRoute
+  ChecadorConstructorasRoute: typeof ChecadorConstructorasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +83,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checador': {
+      id: '/checador'
+      path: '/checador'
+      fullPath: '/checador'
+      preLoaderRoute: typeof ChecadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reforma-laboral': {
+      id: '/reforma-laboral'
+      path: '/reforma-laboral'
+      fullPath: '/reforma-laboral'
+      preLoaderRoute: typeof ReformaLaboralRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checador_/constructoras': {
+      id: '/checador_/constructoras'
+      path: '/checador/constructoras'
+      fullPath: '/checador/constructoras'
+      preLoaderRoute: typeof ChecadorConstructorasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChecadorRoute: ChecadorRoute,
+  ReformaLaboralRoute: ReformaLaboralRoute,
+  ChecadorConstructorasRoute: ChecadorConstructorasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

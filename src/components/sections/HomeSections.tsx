@@ -83,7 +83,7 @@ export const howSteps: StoryStep[] = [
   { kicker: "Identifica", title: "Cada trabajador se identifica y vincula su navegador.", body: "Sin instalar aplicaciones. Su teléfono queda asociado de forma segura a su identidad.",
     visual: <PhoneFrame><p className="text-xs text-muted-foreground">Hola,</p><p className="font-display text-2xl font-semibold">Empleado 024</p><div className="mt-6 rounded-2xl bg-success-soft p-4 text-sm text-success">Navegador vinculado correctamente</div><p className="mt-4 text-xs text-muted-foreground">Constructora Demo · Obra Norte</p></PhoneFrame> },
   { kicker: "Registra", title: "Marca su asistencia con NFC, QR o terminal.", body: "Acerca su teléfono a la placa del centro de trabajo, o el residente lo registra en una terminal portátil.",
-    visual: <div className="relative flex items-center gap-6"><QrPlate /><ArrowRight className="size-6 text-primary" aria-hidden /><PhoneFrame className="w-[220px]"><PunchCard state="registered" /></PhoneFrame></div> },
+    visual: <div className="relative flex flex-col items-center gap-4 sm:flex-row"><QrPlate /><ArrowRight className="size-6 rotate-90 text-primary sm:rotate-0" aria-hidden /><PhoneFrame className="w-[220px]"><PunchCard state="registered" /></PhoneFrame></div> },
   { kicker: "Revisa", title: "Empresa y trabajador consultan sus jornadas.", body: "Cada parte ve la misma información, con sus ajustes y su historial.",
     visual: <MiniDashboard highlight /> },
 ];
@@ -188,7 +188,7 @@ export function DashboardSection() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle id="dash-title" eyebrow="Más que entradas y salidas" title="Todo lo que pasa en tus centros, en una vista." lead="Pendientes visibles, incidencias claras y la información lista para revisar. Panel ilustrativo con datos ficticios." />
-          <CtaLink to="/demostraciones" variant="secondary">Probar las demostraciones <ArrowRight className="size-4" /></CtaLink>
+          <CtaLink to="/checador" variant="secondary">Explorar Checador Acerca <ArrowRight className="size-4" /></CtaLink>
         </div>
         <div data-reveal className="mt-12"><DashboardMock /></div>
       </Container>

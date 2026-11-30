@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Commercial pages
+- Keep internal navigation typed to implemented content routes so the prototype never advertises missing pages.
+- Use an un-nested route file for industry pages beneath the Checador URL so its full-page product view does not hide sector content.
+- Reuse the site's product status, regulatory content and motion primitives across commercial pages to keep the prototype consistent.

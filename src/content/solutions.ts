@@ -15,7 +15,7 @@ export const layers: { key: Layer; title: string; tagline: string }[] = [
 
 export type Solution = {
   slug: string;
-  to: AppPath;
+  to: `/soluciones/${string}`;
   name: string;
   layer: Layer;
   short: string;

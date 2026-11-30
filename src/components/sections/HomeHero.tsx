@@ -42,7 +42,7 @@ export function HomeHero() {
             Checador Acerca está diseñado para organizar las jornadas de tus trabajadores, administrar múltiples centros de trabajo y ayudarte a preparar tu empresa para las nuevas obligaciones laborales.
           </p>
           <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
-            <CtaLink to="/contacto" size="lg">Solicitar demostración</CtaLink>
+            <CtaLink to="/checador" size="lg">Conocer Checador Acerca</CtaLink>
             <CtaLink to="/" hash="como-funciona" variant="secondary" size="lg">Descubrir cómo funciona <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" /></CtaLink>
           </div>
         </div>
